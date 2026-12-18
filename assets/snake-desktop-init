@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+
+set -u
+
+wall="/usr/share/backgrounds/snake-nexus/nexus-01.png"
+state="${XDG_CONFIG_HOME:-$HOME/.config}/snake-nexus"
+marker="$state/wallpaper-initialized-v2"
+
+mkdir -p "$state"
+
+exec 9>"$state/wallpaper.lock"
+flock -n 9 || exit 0
+
+[[ ! -e "$marker" ]] || exit 0
+[[ -r "$wall" ]] || exit 1
+
+for ((i=0; i<60; i++)); do
+    pgrep -x xfdesktop >/dev/null && break
+    sleep 1
+done
+
+pgrep -x xfdesktop >/dev/null || exit 1
+
+sleep 2
+
+mapfile -t props < <(
+    {
+        xfconf-query -c xfce4-desktop -l 2>/dev/null |
+            grep '/last-image$' || true
+
+        xrandr --query 2>/dev/null |
+            awk '$2=="connected" {
+                print "/backdrop/screen0/monitor"$1"/workspace0/last-image"
+            }'
+
+        echo "/backdrop/screen0/monitor0/workspace0/last-image"
+    } | sort -u
+)
+
+ok=1
+
+for prop in "${props[@]}"; do
+
+    xfconf-query -c xfce4-desktop \
+        -p "$prop" -n -t string -s "$wall" || ok=0
+
+    xfconf-query -c xfce4-desktop \
+        -p "${prop%last-image}image-style" \
+        -n -t int -s 5 || ok=0
+
+done
+
+xfdesktop --reload
+
+if ((ok)); then
+    touch "$marker"
+fi

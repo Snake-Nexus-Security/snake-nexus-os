@@ -1,0 +1,36 @@
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#050806"
+
++ label {
+    left = 4%
+    top = 5%
+    text = "SNAKE NEXUS SECURITY OS"
+    color = "#00ff55"
+}
+
++ label {
+    left = 4%
+    top = 11%
+    text = "NEXUS BOOT MANAGER"
+    color = "#aaaaaa"
+}
+
++ boot_menu {
+    left = 4%
+    top = 20%
+    width = 45%
+    height = 65%
+    item_color = "#cccccc"
+    selected_item_color = "#00ff55"
+    item_height = 30
+    item_spacing = 8
+    scrollbar = false
+}
+
++ label {
+    left = 4%
+    top = 92%
+    text = "SELECT SYSTEM TO BOOT"
+    color = "#00ff55"
+}

@@ -1,0 +1,32 @@
+# Generated media and build output
+*.iso
+*.img
+*.bin
+*.tar
+*.tar.gz
+*.zip
+/out/
+/work/
+/work.*/
+/build/
+/.profile-stage.*/
+*.log
+# Local credentials and runtime data
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+**/shadow
+**/passwd
+**/.ssh/
+**/.gnupg/
+**/memory/
+**/models/
+**/.venv/
+**/__pycache__/
+# Personal editor settings
+.vscode/
+.idea/
